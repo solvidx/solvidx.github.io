@@ -76,7 +76,7 @@
     // Sin ratón: el brillo recorre la portada solo
     let auto = true;
     hero.addEventListener('pointermove', () => { auto = false; }, { once: true, passive: true });
-    setInterval(() => { if (auto) { const tt = performance.now() / 1000; tx = w * (0.5 + 0.38 * Math.sin(tt * 0.45)); ty = h * (0.45 + 0.3 * Math.sin(tt * 0.7)); } }, 60);
+    setInterval(() => { if (auto && visible && !document.hidden) { const tt = performance.now() / 1000; tx = w * (0.5 + 0.38 * Math.sin(tt * 0.45)); ty = h * (0.45 + 0.3 * Math.sin(tt * 0.7)); } }, 60);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((es) => { const was = visible; visible = es[0].isIntersecting; if (visible && !was) requestAnimationFrame(draw); }).observe(hero);
     }
@@ -333,7 +333,9 @@
       const text = compose();
       if (channel === 'whatsapp' && cfg.whatsapp) {
         setStatus(cfg.status.whatsapp);
-        window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        const url = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
+        const w = window.open(url, '_blank');
+        if (w) w.opener = null; else window.location.href = url;
       } else {
         setStatus(cfg.status.email);
         window.location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(cfg.subject)}&body=${encodeURIComponent(text)}`;
