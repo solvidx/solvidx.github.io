@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://solvidx.com/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://solvidx.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://solvidx.com/en/"/>
   </url>
   <url>
     <loc>https://solvidx.com/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://solvidx.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://solvidx.com/en/"/>
+  </url>
+  <url>
+    <loc>https://solvidx.com/privacidad.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>
