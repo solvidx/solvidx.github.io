@@ -60,10 +60,10 @@
         const tw = 0.5 + 0.5 * Math.sin(t * 1.3 + p.s);
         const a = 0.08 + tw * 0.06 + near * 0.75;
         if (near > 0.02) {
-          ctx.fillStyle = `rgba(92, 203, 255, ${a})`;
+          ctx.fillStyle = `rgba(43, 111, 255, ${Math.min(a * 1.1, .95)})`;
           star(p.x + dx * near * -0.08, p.y + dy * near * -0.08, 1.4 + near * 5.5);
         } else {
-          ctx.fillStyle = `rgba(180, 194, 214, ${a})`;
+          ctx.fillStyle = `rgba(15, 30, 58, ${a * .9})`;
           ctx.fillRect(p.x - .8, p.y - .8, 1.6, 1.6);
         }
       }
